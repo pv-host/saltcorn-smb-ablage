@@ -1,0 +1,10 @@
+{
+  "name": "saltcorn-smb-ablage",
+  "version": "2.0.0",
+  "description": "Saltcorn-Aktion: Dateien aus Dateifeldern strukturiert auf einer SMB-3-Freigabe ablegen und verschieben",
+  "main": "index.js",
+  "license": "MIT",
+  "author": "pv-host.net",
+  "engines": { "node": ">=20" },
+  "dependencies": { "smb3-client": "0.2.0" }
+}
