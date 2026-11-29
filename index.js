@@ -21,15 +21,16 @@ const configuration_workflow = () => new Workflow({
     name: "Verbindung",
     form: () => new Form({
       labelCols: 3,
-      blurb: "SMB-3-Verbindung zum Dateiserver. Das Passwort wird verschlüsselt gespeichert; leer lassen, um das bisherige zu behalten.",
+      blurb: "SMB-3-Verbindung zum Dateiserver. Ablagepfad: Freigabe / Basisverzeichnis (muss vorhanden sein) / Ablageverzeichnis (wird angelegt) / Ordnerstruktur der Anwendung. Schreibrechte sind nur ab dem Basisverzeichnis nötig. Das Passwort wird verschlüsselt gespeichert; leer lassen, um das bisherige zu behalten.",
       fields: [
         { name: "host", label: "Server", type: "String", required: true, sublabel: "Name oder IP des Dateiservers" },
         { name: "port", label: "Port", type: "Integer", default: 445 },
         { name: "domain", label: "Domäne", type: "String" },
         { name: "benutzer", label: "Benutzer", type: "String", required: true },
         { name: "passwort", label: "Passwort", type: "String", fieldview: "password", sublabel: "nur bei Änderung eingeben" },
-        { name: "freigabe", label: "Freigabe", type: "String", required: true, sublabel: "z. B. rechnungen" },
-        { name: "basis", label: "Basisordner", type: "String", sublabel: "optional, Unterordner in der Freigabe" },
+        { name: "freigabe", label: "Freigabe", type: "String", required: true, sublabel: "Name der SMB-Freigabe, z. B. buero (auch \\\\server\\buero möglich)" },
+        { name: "basis", label: "Basisverzeichnis", type: "String", sublabel: "optional, vorhandenes Verzeichnis innerhalb der Freigabe, beliebig tief, z. B. dynamic/buero/organisation – wird nicht angelegt" },
+        { name: "ablage", label: "Ablageverzeichnis", type: "String", sublabel: "optional, wird unterhalb des Basisverzeichnisses bei Bedarf angelegt, z. B. Rechnungseingang" },
         { name: "signierung", label: "Signierung", type: "String", attributes: { options: "required,optional,disabled" }, default: "required" },
         { name: "verschluesselung", label: "Verschlüsselung", type: "String", attributes: { options: "required,optional,disabled" }, default: "required" },
       ],
@@ -96,7 +97,7 @@ const actions = {
     description: "Schreib-/Lesetest auf der konfigurierten SMB-Freigabe",
     configFields: [],
     run: async () => {
-      try { await smb.test(CFG); return { notify: `SMB-Verbindung in Ordnung (${CFG.host}/${CFG.freigabe})` }; }
+      try { const r = await smb.test(CFG); return { notify: `SMB-Verbindung in Ordnung, Ablage in ${CFG.host}/${r.ablage}` }; }
       catch (e) { return { error: "SMB-Test fehlgeschlagen: " + e.message }; }
     },
   },
