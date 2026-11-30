@@ -109,6 +109,7 @@ const api = {
   put: (rel, buf) => smb.put(CFG, rel, buf),
   move: (a, b, hash, buf) => smb.move(CFG, a, b, hash, buf),
   get: (rel) => smb.get(CFG, rel),
+  remove: (rel, hash) => smb.remove(CFG, rel, hash), // löscht nur bei passender Prüfsumme
   test: () => smb.test(CFG),
   relPath: smb.relPath,
   konfiguriert: () => !!(CFG.host && CFG.freigabe && CFG.benutzer),
