@@ -1,4 +1,4 @@
-# saltcorn-smb-ablage 2.1.0
+# saltcorn-smb-ablage 2.1.1
 
 Generisches Saltcorn-Plugin: legt Dateien aus Dateifeldern einer beliebigen Tabelle strukturiert auf einer SMB-3-Freigabe ab (Windows-Server, Samba, NAS). Reines npm-Paket (`smb3-client`), keine Systempakete, kein Mounten im Container.
 
@@ -38,6 +38,8 @@ Das Passwort wird mit AES-256-GCM verschlüsselt (`enc:v1:`). Schlüssel: Umgebu
 Lizenz: MIT
 
 ## Änderungen
+
+- 2.1.1: Nach Verschieben und Löschen werden leer gewordene Ordner unterhalb des Ablageverzeichnisses entfernt (nur leere Ordner; Basis- und Ablageverzeichnis bleiben).
 
 - 2.1.0: API `remove(pfad, sha256)` zum gesicherten Löschen (nur bei übereinstimmender Prüfsumme, nur innerhalb des Ablageverzeichnisses).
 
